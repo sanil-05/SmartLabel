@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trophy, Tag, Scale, RotateCcw } from 'lucide-react';
+import { API_URL } from '../services/api';
 
 const ComparisonStage = ({ results, onReset }) => {
   // Sort results to find the "Best Deal" (lowest price per unit)
@@ -11,7 +12,7 @@ const ComparisonStage = ({ results, onReset }) => {
     if (!winner) return;
 
     try {
-        const response = await fetch(`http://localhost:5000/api/save-product`, {
+        const response = await fetch(`${API_URL}/save-product`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

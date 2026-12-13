@@ -1,5 +1,5 @@
 
-
+import { API_URL } from '../services/api';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Loader2, RefreshCw, Trash2, Edit3, X } from 'lucide-react';
 
@@ -16,7 +16,7 @@ const HistoryScreen = ({ onBack }) => {
   const fetchHistory = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/api/products');
+      const response = await fetch(`${API_URL}/products`);
       const data = await response.json();
       setHistory(data);
     } catch (err) {
@@ -64,7 +64,7 @@ const handleDelete = async (id) => {
   
   try {
     // 💡 IMPORTANT: If testing on a phone, change 'localhost' to your laptop's actual IP address!
-    const response = await fetch(`http://localhost:5000/api/products/${id}`, {
+    const response = await fetch(`${API_URL}/products/${id}`, {
       method: 'DELETE',
     });
     
@@ -95,7 +95,7 @@ const handleSaveNote = async () => {
 
   try {
     // Send to database in the background
-    const response = await fetch(`http://localhost:5000/api/products/${selectedItem._id}`, {
+    const response = await fetch(`${API_URL}/products/${selectedItem._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ notes: customNote })
